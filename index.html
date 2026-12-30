@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>엔지니어인데 마법이 익숙함</title>
-<meta name="claude:search" content="한국 판타지 웹소설을 책장 넘기듯 옆으로 넘겨 읽는 뷰어. 표지와 회차 목록에서 화를 골라 읽고, 글자 크기와 글꼴, 배경색을 바꾸며, 읽던 자리를 기억한다. 어두운 유적 바닥에 푸른 마법진이 빛나는 표지. 전자책 리더, 웹소설 앱, 이북 뷰어와 비슷하다.">
+<meta name="claude:search" content="한국 판타지 웹소설을 책장 넘기듯 옆으로 넘겨 읽는 뷰어. 표지와 회차 목록에서 화를 골라 읽고, 글자 크기와 글꼴, 배경색을 바꾸며, 읽던 자리를 기억한다. 노트북을 든 엔지니어가 마법사의 탑에 선 표지. 전자책 리더, 웹소설 앱, 이북 뷰어와 비슷하다.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="엔지니어인데 마법이 익숙함 | 1권. 오늘은 말고">
+<meta property="og:image" content="https://noobs-y.github.io/viewer/cover.jpg">
 <meta property="og:description" content="새벽 3시 17분, 딱 2초. 매일 같은 시각에 끊기는 데이터센터.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700;900&display=swap">
 <style>
@@ -20,12 +21,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-he
 
 /* 표지와 목록 */
 #home{height:100%;overflow-y:auto}
-#cover{position:relative;height:min(68%,620px);min-height:380px;overflow:hidden;background:linear-gradient(#04090d,#0a2a35)}
-#cover svg{position:absolute;inset:0;width:100%;height:100%}
-#cover div{position:absolute;inset:max(28px,env(safe-area-inset-top)) max(20px,6vw) auto}
-h1{margin:0;font:900 clamp(34px,8vw,52px)/1.2 var(--serif)}
-#cover p{margin:12px 0 0;font:400 17px/1.6 var(--serif);max-width:22em}
-#cover .vol{font-weight:700;font-size:20px;color:#8fe3f2}
+#cover{padding-top:env(safe-area-inset-top);text-align:center;background:linear-gradient(#0d0906,#061217)}
+#cover img{display:block;margin:0 auto;width:auto;height:auto;max-width:100%;max-height:78vh}
+#cover div{padding:16px 20px 0}
+h1{margin:0}
+#cover p{margin:6px 0 0;font:400 16px/1.6 var(--serif);text-wrap:balance}
+#cover .vol{margin:0;font-weight:700;font-size:20px;color:#8fe3f2}
 #toc{max-width:720px;margin:0 auto;padding:20px 20px max(40px,env(safe-area-inset-bottom))}
 #go{width:100%;background:#ffd21e;color:#141000;font-weight:700;font-size:17px;border-radius:8px;min-height:52px}
 #toc ol{list-style:none;margin:14px 0 0;padding:0}
@@ -69,8 +70,8 @@ h1{margin:0;font:900 clamp(34px,8vw,52px)/1.2 var(--serif)}
 <body>
 <main id="home">
   <section id="cover">
-    <svg id="art" viewBox="0 0 800 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
-    <div><h1>엔지니어인데<br>마법이 익숙함</h1><p class="vol">1권. 오늘은 말고</p><p>새벽 3시 17분, 딱 2초. 매일 같은 시각에 데이터센터가 끊긴다.</p></div>
+    <h1><img src="cover.jpg" width="864" height="1152" alt="엔지니어인데 마법이 익숙함. 바이브만두 장편소설"></h1>
+    <div><p class="vol">1권. 오늘은 말고</p><p>새벽 3시 17분, 딱 2초. 매일 같은 시각에 데이터센터가 끊긴다.</p></div>
   </section>
   <section id="toc"><button id="go">첫 화 보기</button><ol id="list"></ol><p id="msg" role="status" hidden></p></section>
 </main>
@@ -97,30 +98,6 @@ let S={fs:18,font:'serif',bg:'paper',ep:-1,para:0};
 try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 let list=[], ep=0, page=0, pages=1, step=1, para=0, hint=true;
-
-/* 표지 그림: 유적 바닥의 마법진. 한 줄만 비어 있다 */
-{
-  const n=8, pt=(r,i)=>{const a=(i/n)*2*Math.PI-Math.PI/2;return [r*Math.cos(a),r*Math.sin(a)]};
-  let g='<circle r="300"/><circle r="282"/><circle r="120"/>', gap='';
-  for(let i=0;i<n;i++){
-    const [a,b]=pt(282,i),[c,d]=pt(282,(i+3)%n),[e,f]=pt(120,i),[h,k]=pt(206,i);
-    const l=`x1="${a}" y1="${b}" x2="${c}" y2="${d}"`;
-    if(i===2) gap=`<line ${l}/>`; else g+=`<line ${l}/>`;
-    g+=`<line x1="${e}" y1="${f}" x2="${h}" y2="${k}"/><circle cx="${a}" cy="${b}" r="26"/>`;
-  }
-  let stars='';
-  for(let i=0;i<90;i++) stars+=`<circle cx="${(i*197.3)%800}" cy="${(i*i*13.7)%330}" r="${i%7?.9:1.8}" opacity="${.35+(i%5)*.13}"/>`;
-  const col=(x,w,y,cut)=>`<path d="M${x} 640V${y+cut}L${x+w*.45} ${y}L${x+w} ${y+cut*.6}V640Z" fill="#03090c"/><path d="M${x+w*.72} 640V${y+cut*.5}L${x+w} ${y+cut*.6}V640Z" fill="#0f3a47"/>`;
-  $('art').innerHTML=`<defs><radialGradient id="gl"><stop offset="0" stop-color="#7fe6ff" stop-opacity=".55"/><stop offset="1" stop-color="#7fe6ff" stop-opacity="0"/></radialGradient></defs>
-  <g fill="#dff8ff">${stars}</g>
-  <path d="M0 400Q180 350 330 385T620 372T800 392V620H0Z" fill="#072029"/>
-  <path d="M0 440H800V620H0Z" fill="#05171e"/>
-  <ellipse cx="400" cy="505" rx="430" ry="150" fill="url(#gl)"/>
-  <g transform="translate(400 512) scale(1 .3)" fill="none" stroke="#8fe9ff" stroke-width="5">${g}<g stroke="#ffd21e" stroke-width="7" stroke-dasharray="14 20" opacity=".9">${gap}</g></g>
-  <path d="M388 512l4-44q-9-4-9-22 0-16 12-19-6-5-6-12 0-11 11-11t11 11q0 7-6 12 12 3 12 19l6 26-6 3-6-20q0 9-3 13l4 44h-9l-3-34-3 34z" fill="#020608"/>
-  <path d="M424 474q14 10 8 28t14 26" fill="none" stroke="#ffd21e" stroke-width="4" stroke-linecap="round"/>
-  ${col(-20,92,250,34)}${col(116,54,372,20)}${col(716,104,214,40)}${col(640,50,390,16)}`;
-}
 
 /* 원고: 빈 줄로 문단을 나눈 글 파일. ---는 장면 전환, **굵게**, *기울임* */
 const curl=s=>s.replace(/"([^"]*)"/g,'“$1”');
